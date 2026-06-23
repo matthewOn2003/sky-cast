@@ -11,8 +11,8 @@ A responsive weather dashboard that combines real-time conditions, 7-day forecas
 
 ![Weather Dashboard Dark](./docs/weather-dashboard-dark.png)
 ![Weather Dashboard Light](./docs/weather-dashboard-light.png)
-
 🔗 **Live Demo:** [Weather Dashboard](https://weather-dashboard-kappa-six.vercel.app)
+
 ---
 
 ## Description
