@@ -9,9 +9,8 @@
 
 A responsive weather dashboard that combines real-time conditions, 7-day forecasts, and air quality data in a single view. Search any city worldwide and inspect current metrics — all powered by free Open-Meteo APIs with no API key required.
 
-![Dashboard Screenshot](./docs/screenshot.png)
-
-> **Screenshot placeholder** — replace `./docs/screenshot.png` with an actual capture of the running app.
+![Weather Dashboard Dark](./docs/weather-dashboard-dark.png)
+![Weather Dashboard Light](./docs/weather-dashboard-light.png)
 
 ---
 
