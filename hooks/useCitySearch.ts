@@ -1,34 +1,20 @@
-// src/hooks/useCitySearch.ts
+"use client";
 
-import { useState, useEffect } from 'react';
-import { searchCities } from '@/services/geocodingService';
-import { CityInfo } from '@/types/geocoding';
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { useSearchCitiesQuery } from "@/store/weatherApi";
 
 const DEBOUNCE_DELAY_MS = 400;
 const MIN_QUERY_LENGTH = 2;
 
-/**
- * 处理城市搜索输入防抖逻辑并管理搜索结果状态的自定义 Hook
- */
-export const useCitySearch = (query: string) => {
-  const [results, setResults] = useState<CityInfo[]>([]);
-  const [isSearching, setIsSearching] = useState<boolean>(false);
-
-  useEffect(() => {
-    if (query.trim().length < MIN_QUERY_LENGTH) {
-      setResults([]);
-      return;
-    }
-
-    const timer = setTimeout(async () => {
-      setIsSearching(true);
-      const cities = await searchCities(query);
-      setResults(cities);
-      setIsSearching(false);
-    }, DEBOUNCE_DELAY_MS);
-
-    return () => clearTimeout(timer);
-  }, [query]);
-
-  return { results, isSearching };
-};
+/** Debounced geocoding. Requests are skipped until the debounced query is long enough. */
+export function useCitySearch(query: string) {
+  const debounced = useDebouncedValue(query.trim(), DEBOUNCE_DELAY_MS);
+  const enabled = debounced.length >= MIN_QUERY_LENGTH;
+  const { data, isFetching, isError } = useSearchCitiesQuery(debounced, { skip: !enabled });
+  return {
+    results: enabled ? (data ?? []) : [],
+    isSearching: enabled && isFetching,
+    isError: enabled && isError,
+    isReady: enabled,
+  };
+}

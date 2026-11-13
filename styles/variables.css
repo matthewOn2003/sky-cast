@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+  --scene: #f6f8fc;
+  --scene-content: #172033;
+  --subtle: #64748b;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-content: #ffffff;
+  --accent: #ffffff;
+  --accent-content: #172033;
+  --tile: #f1f5f9;
+  --line: #e2e8f0;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+
+  /* Layout */
+  --gutter: 1rem;
+  --page-padding-block: 1.5rem;
+  --page-padding-inline: 1rem;
+  --content-max-width: 40rem;
+  --topbar-height: 4rem;
+
+  /* Components */
+  --card-radius: 1.25rem;
+  --tile-radius: 0.875rem;
+  --card-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.04);
+  --button-radius: 0.75rem;
+  --input-radius: 0.75rem;
+  --control-height: 2.75rem;
+  --border-width: 1px;
+
+  /* Motion and focus */
+  --transition-duration: 160ms;
+  --focus-ring-width: 3px;
+}
+
+/* Dark palette follows the PRD dark tokens. Applied via data-theme, set before first paint. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --scene: #101827;
+  --scene-content: #f1f5f9;
+  --subtle: #94a3b8;
+  --primary: #60a5fa;
+  --primary-dark: #93c5fd;
+  --primary-content: #101827;
+  --accent: #1b2638;
+  --accent-content: #f1f5f9;
+  --tile: #223049;
+  --line: #2c3a52;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --danger: #f87171;
+  --card-shadow: none;
+}

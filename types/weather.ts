@@ -1,139 +1,73 @@
-export interface RawOpenMeteoCurrentWeather {
-  time: string;
-  temperature_2m: number;
-  weather_code: number;
-  wind_speed_10m: number;
-  relative_humidity_2m: number;
-}
-
-export interface RawOpenMeteoForecastDay {
-  time: string[];
-  temperature_2m_max: number[];
-  temperature_2m_min: number[];
-  weather_code: number[];
-  precipitation_sum: number[];
-}
-
-export interface RawOpenMeteoResponse {
+export interface CityInfo {
+  id: string;
+  name: string;
+  region?: string;
+  country: string;
   latitude: number;
   longitude: number;
   timezone: string;
-  current: RawOpenMeteoCurrentWeather;
-  daily: RawOpenMeteoForecastDay;
 }
 
-export interface CurrentWeather {
+export interface CurrentConditions {
+  time: string; // local ISO time, e.g. "2026-06-23T11:00"
   temperature: number;
   feelsLike: number;
   weatherCode: number;
-  description: string;
-  windSpeed: number;
   humidity: number;
-  updatedAt: string;
+  windSpeed: number;
+  windDirection: number;
+  pressure: number;
+  cloudCover: number;
+  visibility: number | null;
+  precipitation: number;
+  rainChance: number;
+  uvIndex: number | null;
+  isDay: boolean;
 }
 
-export interface ForecastDay {
-  date: string;
+export interface HourlyPoint {
+  time: string;
+  temperature: number;
+  feelsLike: number;
+  weatherCode: number;
+  precipitationProbability: number;
+  precipitation: number;
+  windSpeed: number;
+  humidity: number;
+  uvIndex: number | null;
+}
+
+export interface DailyPoint {
+  date: string; // "YYYY-MM-DD" in the city's timezone
   high: number;
   low: number;
   weatherCode: number;
-  description: string;
-  precipitation: number;
+  sunrise: string;
+  sunset: string;
+  precipitationProbability: number;
+  precipitationSum: number;
+  uvIndexMax: number | null;
+  windSpeedMax: number;
 }
 
-export interface FetchWeatherParams {
-  latitude: number;
-  longitude: number;
-  timezone?: string;
-}
-
-export interface FetchAqiParams {
-  latitude: number;
-  longitude: number;
-  timezone?: string;
-}
-
-export interface WeatherData {
-  city: CityResult;
-  current: CurrentWeather;
-  forecast: ForecastDay[];
-}
-
-export interface RawOpenMeteoAqiCurrent {
+export interface AirQuality {
   time: string;
-  pm10: number;
-  pm2_5: number;
-  carbon_monoxide: number;
-  us_aqi: number;
-}
-
-export interface RawOpenMeteoAqiResponse {
-  latitude: number;
-  longitude: number;
-  timezone: string;
-  current: RawOpenMeteoAqiCurrent;
-}
-
-export type AqiLevel =
-  | 'Good'
-  | 'Moderate'
-  | 'Unhealthy for Sensitive Groups'
-  | 'Unhealthy'
-  | 'Very Unhealthy'
-  | 'Hazardous';
-
-export interface AqiData {
-  aqi: number;
-  level: AqiLevel;
+  usAqi: number;
   pm25: number;
   pm10: number;
   co: number;
-  hexColor: string;
+  ozone: number | null;
+  no2: number | null;
+  trend: { time: string; usAqi: number }[];
+}
+
+export interface WeatherBundle {
+  city: CityInfo;
   updatedAt: string;
+  current: CurrentConditions;
+  hourly: HourlyPoint[]; // the next 48 hours from the current hour
+  daily: DailyPoint[];
+  air: AirQuality | null; // null when the air-quality source is unavailable
 }
 
-export interface RawGeocodingResult {
-  id: number;
-  name: string;
-  latitude: number;
-  longitude: number;
-  elevation: number;
-  feature_code: string;
-  country_code: string;
-  admin1_id?: number;
-  admin2_id?: number;
-  timezone: string;
-  population?: number;
-  country_id: number;
-  country: string;
-  admin1?: string;
-  admin2?: string;
-}
-
-export interface RawGeocodingResponse {
-  results?: RawGeocodingResult[];
-  generationtime_ms: number;
-}
-
-export interface CityResult {
-  id: string;
-  name: string;
-  country: string;
-  region?: string;
-  latitude: number;
-  longitude: number;
-  timezone: string;
-}
-
-export interface ApiResponse<T> {
-  data: T | null;
-  error: string | null;
-  status: number;
-}
-
-export type AppErrorCode = 'NETWORK_ERROR' | 'NOT_FOUND' | 'RATE_LIMIT' | 'PARSE_ERROR' | 'UNKNOWN';
-
-export interface AppError {
-  message: string;
-  code: AppErrorCode;
-}
+export type CitySearchResult = CityInfo;

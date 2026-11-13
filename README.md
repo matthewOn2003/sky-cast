@@ -1,202 +1,98 @@
-# Real-time Weather & Air Quality Dashboard
+# SkyCast
 
-![Next.js](https://img.shields.io/badge/Next.js-16.2.6-black?logo=next.js&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.7.3-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.2-38B2AC?logo=tailwindcss&logoColor=white)
-![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-4.8-000000)
-![Recharts](https://img.shields.io/badge/Recharts-3.8.1-22B5BF)
-![License](https://img.shields.io/badge/License-MIT-green)
+Weather, air quality and outdoor lifestyle guidance. Built as a single Next.js (App Router) application: pages, UI, state, and the data layer (route handlers) all live in this repository. There is no separate backend.
 
-A responsive weather dashboard that combines real-time conditions, 7-day forecasts, and air quality data in a single view. Search any city worldwide and inspect current metrics — all powered by free Open-Meteo APIs with no API key required.
-
-![Weather Dashboard Dark](./docs/weather-dashboard-dark.png)
-![Weather Dashboard Light](./docs/weather-dashboard-light.png)
-
-🔗 **Live Demo:** [Click Here](https://weather-dashboard-kappa-six.vercel.app)
-
----
-
-## Description
-
-**Real-time Weather & Air Quality Dashboard** is a frontend application built with Next.js 16 and TypeScript. It aggregates data from three Open-Meteo endpoints:
-
-| Source | Endpoint | Purpose |
-|--------|----------|---------|
-| Open-Meteo Forecast | `api.open-meteo.com/v1/forecast` | Current weather + 7-day forecast |
-| Open-Meteo Air Quality | `air-quality-api.open-meteo.com/v1/air-quality` | US AQI, PM2.5, PM10, CO |
-| Open-Meteo Geocoding | `geocoding-api.open-meteo.com/v1/search` | City name search & coordinates |
-
-### Features
-
-- **City search** — type-ahead search with debounced geocoding API calls
-- **Current weather card** — temperature, weather description, wind speed, humidity
-- **7-day forecast chart** — interactive high/low temperature line chart (Recharts)
-- **AQI panel** — US EPA AQI index with color-coded level and pollutant breakdown (PM2.5, PM10, CO)
-- **Dark mode** — system-aware theme toggle via `next-themes`
-
----
+> **Status:** Early development. Not production-ready.
 
 ## Tech Stack
 
-| Layer | Technology | Version |
-|-------|------------|---------|
-| Framework | [Next.js](https://nextjs.org/) (App Router) | 16.2.6 |
-| Language | [TypeScript](https://www.typescriptlang.org/) | 5.7.3 |
-| Styling | [Tailwind CSS](https://tailwindcss.com/) | 4.2 |
-| UI Components | [shadcn/ui](https://ui.shadcn.com/) | 4.8 |
-| Charts | [Recharts](https://recharts.org/) | 3.8.1 |
-| State | React `useState` + custom hooks | — |
-| Icons | [Lucide React](https://lucide.dev/) | 1.16 |
-| Theming | [next-themes](https://github.com/pacocoursey/next-themes) | 0.4.6 |
-| Data | Open-Meteo Weather, Air Quality & Geocoding APIs | — |
-
----
+| Layer | Technologies |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript (strict) |
+| Styling | Tailwind CSS 3, CSS variables (`styles/variables.css`), component classes via `tailwind/*.js` plugins |
+| State | Redux Toolkit + RTK Query (`store/`), preferences persisted to `localStorage` |
+| Charts | Recharts |
+| Icons | Material Symbols (`components/ui/Icon.tsx`), Iconify available by id |
+| i18n | Custom path-prefix locale (`en` default, `zh` under `/zh/...`), flat JSON catalogues in `i18n/messages/` |
+| Data | Open-Meteo forecast, air quality and geocoding APIs (no key), called from Next.js route handlers |
 
 ## Getting Started
 
-### Prerequisites
-
-- **Node.js** ≥ 18
-- **pnpm** ≥ 9 (`npm install -g pnpm`)
-
-### Installation
+Requirements: Node.js 20+ and npm.
 
 ```bash
-# 1. Clone the repository
-git clone https://github.com/your-username/weather-dashboard.git
-cd weather-dashboard
-
-# 2. Install dependencies
-pnpm install
-
-# 3. Set up environment variables
-cp .env.example .env.local
-
-# 4. Start the development server
-pnpm dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Repository Structure
 
-### Environment Variables
-
-```bash
-# .env.example
-# Open-Meteo APIs are completely free and require no API key.
-# This file is kept as a placeholder for future configuration.
-
-# NEXT_PUBLIC_APP_URL=http://localhost:3000
-```
-
-### Available Scripts
-
-| Command | Description |
-|---------|-------------|
-| `pnpm dev` | Start development server |
-| `pnpm build` | Production build |
-| `pnpm start` | Start production server |
-| `pnpm lint` | Run ESLint |
-
----
-
-## Key Challenges
-
-### City Search Debouncing & Race Condition Prevention
-
-#### Problem
-
-The city search input fires a geocoding API request on every keystroke. Without throttling, a user typing **"Shanghai"** would trigger **6 separate HTTP requests** (once the query reaches the 2-character minimum), causing:
-
-1. **Wasted bandwidth** — intermediate queries like `"Sh"`, `"Sha"` are immediately obsolete
-2. **UI flicker** — dropdown results update rapidly with partial matches
-3. **Race conditions** — slower responses from earlier keystrokes can arrive *after* later ones, briefly displaying stale results
-
-#### Solution
-
-A custom `useCitySearch` hook implements **400 ms debounce** using `useEffect` + `setTimeout` + a cleanup function:
-
-```typescript
-// hooks/useCitySearch.ts
-const DEBOUNCE_DELAY_MS = 400;
-const MIN_QUERY_LENGTH = 2;
-
-useEffect(() => {
-  if (query.trim().length < MIN_QUERY_LENGTH) {
-    setResults([]);
-    return;
-  }
-
-  const timer = setTimeout(async () => {
-    setIsSearching(true);
-    const cities = await searchCities(query);
-    setResults(cities);
-    setIsSearching(false);
-  }, DEBOUNCE_DELAY_MS);
-
-  return () => clearTimeout(timer); // cancels pending timer on every query change
-}, [query]);
-```
-
-| Mechanism | Role |
-|-----------|------|
-| `setTimeout(…, 400)` | Waits 400 ms after the last keystroke before calling the API |
-| `return () => clearTimeout(timer)` | Cancels the previously scheduled request on every query change |
-| `MIN_QUERY_LENGTH = 2` | Skips API calls for single-character input entirely |
-
-#### Quantified Impact
-
-| Scenario | Without debounce | With debounce |
-|----------|-----------------|---------------|
-| Typing `"Shanghai"` (8 chars) | **6 API requests** | **1 API request** |
-| API call reduction | — | **~83% fewer requests** |
-| Race condition risk | Present | Eliminated via cleanup |
-
----
-
-## Project Structure
-
-```
-weather-dashboard/
-├── app/
-│   ├── globals.css               # Tailwind & CSS variables
-│   ├── layout.tsx                # Root layout, ThemeProvider
-│   └── page.tsx                  # Home page → WeatherDashboard
+```text
+sky-cast/
+├── app/                      Routes (flat, like neighbor-link). page.tsx = weather dashboard
+│   ├── api/weather/          GET combined weather bundle for one city (route handler)
+│   ├── api/geocoding/        GET city search (route handler)
+│   ├── forecast/  hourly/  details/  air-quality/  map/
+│   ├── search/  compare/  activities/  travel/  alerts/  settings/
+│   ├── layout.tsx            Fonts, theme bootstrap script, Redux provider, app shell
+│   └── not-found.tsx
 ├── components/
-│   ├── ui/                       # shadcn/ui primitives
-│   ├── weather/
-│   │   ├── AqiPanel.tsx          # Air quality index panel
-│   │   ├── CitySearchBar.tsx     # Debounced city search combobox
-│   │   ├── CurrentWeatherCard.tsx
-│   │   ├── ForecastChart.tsx     # 7-day Recharts line chart
-│   │   ├── Header.tsx
-│   │   ├── ThemeToggle.tsx       # Dark / light mode switch
-│   │   └── WeatherDashboard.tsx  # Main dashboard composition
-│   └── theme-provider.tsx
-├── context/
-│   ├── AppContext.tsx
-│   └── appReducer.ts
-├── hooks/
-│   ├── useCitySearch.ts          # Debounced geocoding hook
-│   └── useWeatherData.ts         # Parallel weather + AQI fetch hook
-├── lib/
-│   ├── utils.ts                  # cn() helper
-│   └── weatherCodeMap.ts         # WMO weather code → description
-├── services/
-│   ├── aqiService.ts
-│   ├── dataTransformers.ts       # Raw API → app data models
-│   ├── geocodingService.ts
-│   └── weatherService.ts
-├── types/
-│   ├── api.ts                    # ApiResponse, AppError
-│   ├── geocoding.ts              # CityInfo, RawGeocodingResult
-│   └── weather.ts                # WeatherData, AqiData, ForecastDay
-├── .env.example
-├── next.config.mjs
-├── package.json
-└── tsconfig.json
+│   ├── shell/                AppShell, Header, TopNav, Footer, LangSelect, ThemeToggle
+│   ├── ui/                   Icon, Spinner, EmptyState, ErrorState, PageHeader
+│   ├── weather/              Dashboard and feature components
+│   └── map/                  Schematic map (illustrative)
+├── config/menu.js            Top-level tabs and the routes each one owns
+├── hooks/                    useWeather, useCitySearch, useUnits, useDebouncedValue, ...
+├── i18n/                     config, routing, navigation, useLocale, messages/en.json + zh.json
+├── proxy.js                  Locale prefix rewrite (/zh/...)
+├── services/                 Server-only Open-Meteo client and raw → app transformers
+├── store/                    Redux store, prefs slice, RTK Query API
+├── styles/                   variables.css (light + dark tokens), globals.css
+├── tailwind/                 Component plugins (.btn, .card, .chip, .input, ...)
+├── types/                    API envelope, weather models, Open-Meteo payloads, prefs
+├── utils/                    Pure helpers: formatting, WMO codes, AQI/UV bands, rule engine, advisories
+└── docs/                     PRD and design references
 ```
 
----
+## API Contract
+
+Route handlers return one envelope, the same shape as neighbor-link's backend proxy:
+
+```json
+{ "status": "success", "data": {}, "error": null }
+{ "status": "error", "data": null, "error": { "code": "UPSTREAM_ERROR", "message": "..." } }
+```
+
+| Endpoint | Purpose |
+| --- | --- |
+| `GET /api/weather?latitude&longitude&timezone&name&country&region&days` | Current conditions, next 48 hours, daily forecast (up to 16 days), air quality. Air quality is optional and returns `null` if its source fails. |
+| `GET /api/geocoding?q=` | Up to 8 matching cities. Queries shorter than 2 characters return an empty list. |
+
+Reads use GET because nothing is mutated. Responses are cached on the server (10 min forecast, 30 min air) and in the client (RTK Query, 5 min).
+
+## Data: What Is Real and What Is Mock
+
+| Area | Source | Status |
+| --- | --- | --- |
+| Current weather, feels-like, wind, humidity, pressure, cloud cover, visibility | Open-Meteo forecast | Real |
+| Hourly forecast (48 h), rain probability, UV index | Open-Meteo forecast | Real |
+| 7-day forecast, highs/lows, sunrise/sunset | Open-Meteo forecast | Real |
+| Air quality: US AQI, PM2.5, PM10, CO, ozone, NO₂, 24 h trend | Open-Meteo air quality | Real |
+| City search and coordinates | Open-Meteo geocoding | Real |
+| "Use my location" | Browser geolocation (coordinates only, not stored) | Real |
+| Compare cities (up to 4), recent searches, default city, units, theme, language | `localStorage` | Real (this browser only) |
+| Travel planner | Open-Meteo forecast, up to 16 days ahead | Real within 16 days. Past dates and dates further out show "unavailable", not guessed values. |
+| Outdoor activity ratings | Rule engine in `utils/activities.ts` over real data | Real-derived. Deterministic thresholds, no AI. |
+| Weather alerts | Advisories computed from the forecast in `utils/alerts.ts` | **Computed, not official.** The UI labels them as such. Open-Meteo provides no official alerts. |
+| Weather map layers | `components/map/SchematicMap.tsx` | **Mock.** No tile or radar provider is connected. The city card shows real values, but the layers are illustrative. |
+| Weather icons | Material Symbols mapped from WMO codes | Design illustrations were not provided as assets, so icons are used. Data is unaffected. |
+
+## Notes
+
+- Dark mode uses `data-theme` on `<html>`. An inline script in the layout sets it before first paint, so there is no flash. Preferences are read after mount to keep server and client markup identical.
+- Forecast timestamps arrive as local strings (`timezone=auto`). They are read as text on purpose, which avoids timezone shifts in the browser.
 
 ## License
 

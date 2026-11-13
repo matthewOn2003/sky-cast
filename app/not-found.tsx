@@ -1,19 +1,18 @@
-import Link from 'next/link'
+"use client";
+
+import { Link } from "@/i18n/navigation";
+import { useLocale } from "@/i18n";
 
 export default function NotFound() {
+  const { t } = useLocale();
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-4 text-center px-4">
-      <h1 className="text-6xl font-bold text-muted-foreground">404</h1>
-      <p className="text-xl font-semibold">Page not found</p>
-      <p className="text-sm text-muted-foreground">
-        The page you're looking for doesn't exist.
-      </p>
-      <Link
-        href="/"
-        className="mt-2 rounded-xl bg-primary px-5 py-2 text-sm font-medium text-primary-foreground hover:opacity-90 transition-opacity"
-      >
-        Back to Home
+    <div className="flex flex-col items-center gap-3 py-16 text-center">
+      <p className="text-6xl font-bold text-subtle">404</p>
+      <p className="text-xl font-semibold">{t("not_found_title")}</p>
+      <p className="text-sm text-subtle">{t("not_found_body")}</p>
+      <Link href="/" className="btn btn-primary mt-2">
+        {t("back_home")}
       </Link>
-    </main>
-  )
+    </div>
+  );
 }
