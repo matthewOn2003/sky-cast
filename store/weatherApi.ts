@@ -1,6 +1,8 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import type { ApiEnvelope } from "@/types/api";
 import type { CitySearchResult, CityInfo, WeatherBundle } from "@/types/weather";
+import type { RadarData } from "@/types/radar";
+import type { OfficialAlert } from "@/types/alerts";
 
 export type WeatherQueryArgs = CityInfo & { days?: number };
 
@@ -31,6 +33,14 @@ export const weatherApi = createApi({
       }),
       transformResponse: (response: ApiEnvelope<WeatherBundle>) => unwrap(response),
     }),
+    getRadar: builder.query<RadarData, void>({
+      query: () => ({ url: "/radar" }),
+      transformResponse: (response: ApiEnvelope<RadarData>) => unwrap(response),
+    }),
+    getOfficialAlerts: builder.query<OfficialAlert[], { latitude: number; longitude: number }>({
+      query: (args) => ({ url: "/alerts", params: args }),
+      transformResponse: (response: ApiEnvelope<OfficialAlert[]>) => unwrap(response),
+    }),
     searchCities: builder.query<CitySearchResult[], string>({
       query: (q) => ({ url: "/geocoding", params: { q } }),
       transformResponse: (response: ApiEnvelope<CitySearchResult[]>) => unwrap(response),
@@ -38,4 +48,4 @@ export const weatherApi = createApi({
   }),
 });
 
-export const { useGetWeatherQuery, useSearchCitiesQuery } = weatherApi;
+export const { useGetWeatherQuery, useSearchCitiesQuery, useGetRadarQuery, useGetOfficialAlertsQuery } = weatherApi;

@@ -37,3 +37,13 @@ export function getWeatherInfo(code: number): WeatherInfo {
 }
 
 export const isThunderstormCode = (code: number) => code === 95 || code === 96 || code === 99;
+
+/**
+ * Colour illustrations cut from the design. Only some conditions have one; the rest fall back to
+ * Material Symbols. Clear sky has no cut-out in the design, so it uses the symbol.
+ */
+export function getWeatherAsset(code: number): "partly-cloudy" | "rain" | null {
+  if (code === 1 || code === 2) return "partly-cloudy";
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return "rain";
+  return null;
+}

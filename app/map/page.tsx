@@ -1,10 +1,16 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useLocale } from "@/i18n";
 import { useWeather } from "@/hooks/useWeather";
 import { PageHeader } from "@/components/ui";
 import { WeatherGate } from "@/components/weather/WeatherGate";
-import { SchematicMap } from "@/components/map/SchematicMap";
+
+// Leaflet touches `window`, so the map is rendered only in the browser.
+const WeatherMap = dynamic(() => import("@/components/map/WeatherMap"), {
+  ssr: false,
+  loading: () => <div className="skeleton h-96" />,
+});
 
 export default function Page() {
   const { t } = useLocale();
@@ -14,7 +20,7 @@ export default function Page() {
       {(bundle) => (
         <>
           <PageHeader title={t("map_title")} subtitle={t("map_subtitle")} />
-          <SchematicMap bundle={bundle} />
+          <WeatherMap key={`${bundle.city.latitude},${bundle.city.longitude}`} bundle={bundle} />
         </>
       )}
     </WeatherGate>

@@ -42,7 +42,7 @@ export function CityHero({ bundle }: { bundle: WeatherBundle }) {
             </p>
           )}
         </div>
-        <WeatherIcon code={current.weatherCode} className="text-[88px] leading-none text-primary sm:text-[110px]" />
+        <WeatherIcon code={current.weatherCode} large className="text-[88px] sm:text-[110px]" />
       </div>
     </section>
   );
