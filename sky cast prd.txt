@@ -1,0 +1,741 @@
+收到。需求已经足够明确，不再追加问题。
+
+我会将 SkyCast 定位为一个面向普通用户与户外活动爱好者的综合天气及环境信息平台，采用极简现代与生活方式相结合的设计方向。
+
+以下是根据你的选择整理的产品需求文档（PRD）。
+
+### SkyCast — Product Requirements Document
+
+产品规划中型产品Version 2.0
+
+产品类型：Weather & Environmental Lifestyle Platform
+
+![Desktop Weather App Concept by Oleksii Besida on Dribbble](https://images.openai.com/static-rsc-4/5kVqctVx3b3hzBzijQeqwbiUjKCZJnTPhnDR3OjF4vVFwxXQ4KRuwg8FJsVhR48ZF_Xdk15NV9dkK7owMzwiaMQ48zz1-XYOClzHLL6kZtUi21iaSMbi1qbzBqzZXrrGf4CLzxdJvlJLHmCur0WZ15QQSoVpACO1J95iesi_-Hqxn5WZadi1fSsPhrGQlJOO?purpose=fullsize)
+
+### 1\. 产品概述
+
+### 1.1 产品定位
+
+SkyCast 是一个提供全球天气、环境数据与户外生活参考的天气平台。
+
+它不仅展示天气数据，也帮助用户回答几个实际问题：
+
+* 今天适不适合出门？
+
+* 接下来几个小时会不会下雨？
+
+* 空气质量是否适合户外运动？
+
+* 今天适合跑步、骑行或徒步吗？
+
+* 旅行目的地未来几天的天气如何？
+
+* 当前城市与其他城市的天气有什么差异？
+
+### 1.2 产品目标
+
+| 目标   | 说明          |
+| ---- | ----------- |
+| 易用性  | 用户可以快速查询天气  |
+| 信息完整 | 提供天气及环境相关数据 |
+| 实用性  | 将数据转化为生活建议  |
+| 视觉体验 | 建立现代化品牌视觉   |
+| 可扩展性 | 为未来商业化保留空间  |
+
+### 1.3 目标用户
+
+主要用户
+
+* 普通用户：查看每日天气、温度和降雨情况。
+
+* 户外活动爱好者：关注天气、空气质量、UV 和风速。
+
+* 旅行用户：查看目的地天气，辅助安排出行。
+
+不将专业气象研究人员或企业客户作为第一阶段的主要目标用户。
+
+### 2\. 产品功能范围
+
+我建议采用以下功能组合。
+
+| 功能       | 优先级 | 说明             |
+| -------- | --- | -------------- |
+| 全球城市天气搜索 | P0  | 核心功能           |
+| 当前天气     | P0  | 温度、湿度、风速等      |
+| 逐小时天气预报  | P0  | 未来 24 小时       |
+| 7 天天气预报  | P0  | 每日天气趋势         |
+| 降雨概率     | P0  | 降雨概率及降水量       |
+| 空气质量 AQI | P0  | AQI、PM2.5、PM10 |
+| UV 指数    | P0  | 紫外线风险          |
+| 天气详情     | P1  | 气压、能见度、风向等     |
+| 城市收藏     | P1  | 收藏常用城市         |
+| 多城市对比    | P1  | 比较多个城市天气       |
+| 户外活动建议   | P1  | 跑步、骑行、徒步等      |
+| 天气地图     | P1  | 温度、降雨、风速图层     |
+| 天气预警     | P1  | 严重天气提醒         |
+| 旅行天气规划   | P2  | 查询目的地天气        |
+| 历史天气     | P2  | 查询过去的天气记录      |
+
+功能取舍说明：
+
+不建议第一阶段就加入复杂的卫星云图、专业气象模型或大量历史气象分析。这些功能开发成本较高，而且会让产品偏离普通用户的使用场景。
+
+### 3\. 页面架构
+
+预计规划 12 个主要页面。
+
+SkyCast 网站导航结构
+
+SkyCast
+
+用户端
+
+01
+
+Home / Weather Dashboard
+
+天气总览与主要数据
+
+02
+
+Hourly Forecast
+
+逐小时天气
+
+03
+
+7-Day Forecast
+
+未来七天天气
+
+04
+
+Weather Details
+
+详细气象数据
+
+05
+
+Air Quality
+
+空气质量及污染物
+
+06
+
+Weather Map
+
+天气地图及数据图层
+
+07
+
+City Search
+
+全球城市搜索
+
+08
+
+Compare Cities
+
+多城市天气对比
+
+09
+
+Outdoor Activities
+
+户外活动建议
+
+10
+
+Travel Planner
+
+旅行目的地天气
+
+11
+
+Weather Alerts
+
+天气预警
+
+12
+
+Settings
+
+主题、单位及偏好设置
+
+说明：12 个是规划页面，不代表每个页面都必须独立开发。部分页面可以通过 Dashboard 的区块、弹窗或详情视图实现。
+
+### 3.1 页面详细需求
+
+### 01\. Home / Weather Dashboard
+
+![Weather Website Template | Weather Web Design | Uizard | Web app ui design, Web app design, Weather](https://images.openai.com/static-rsc-4/KuBdhsGoRPi3qNKQHFVSfWWNSjT-PrpkaIzUE6MxdLcQajb1QnLSP2SPrQAvYAYEcK_1TYWWTmvacjNBHrTb8f8S4tyAcHY0WaXx35bFQHyGaLFCLxl4umNqGvGY1jikQ_dxBo9w65ekZsMhc0cjaHUgttU_SmdYB7fqW-0auhOKJc6JkH75rNx7dUGrUn5T?purpose=fullsize)
+
+这是整个产品的核心页面。
+
+主要内容：
+
+* 当前城市及天气状况
+
+* 当前温度与体感温度
+
+* 今日最高及最低温
+
+* 天气描述
+
+* 降雨概率
+
+* 未来 24 小时天气
+
+* 未来 7 天天气
+
+* AQI 空气质量
+
+* UV 指数
+
+* 户外活动建议
+
+* 日出与日落时间
+
+布局建议：
+
+* 顶部导航栏
+
+* 城市搜索
+
+* 当前天气 Hero Section
+
+* 逐小时预报
+
+* 七天天气预报
+
+* 空气质量与 UV 信息
+
+* 户外活动建议
+
+### 02\. Hourly Forecast
+
+![Hourly Overview card design weather app UI ☀️ by Ajendra Sutariya ✈ on Dribbble](https://images.openai.com/static-rsc-4/g294b6D-paVtZEbU5oItVePvDerYQfFt7hRQSxsa-7vxpEZZb9qGRCxQZAgmWKvFnFEzKmAfL7zWqcUu9-3dV63kTwht8GghfYNe4aFutYGGBBSpD-lHKOdsqgsnDye-DOL2T688VLEVqBMaHw9is3IrfMUwiLheL8al96StfYVeA0Em6Z7P-nxqjjP5EtMy?purpose=fullsize)
+
+* 未来 24–48 小时温度。
+
+* 每小时降雨概率。
+
+* 每小时天气状况。
+
+* 风速及湿度。
+
+* 温度趋势图。
+
+### 03\. 7-Day Forecast
+
+![Glass morphism weather widget with weekly forecast user interface](https://images.openai.com/static-rsc-4/Mh6Aqm8Q-pzrBbNXpvKXVSSWZGHT71ZxmUk8K4Gqj3YuYeMp1RMgG6huQERHvsCUO72Q7oHrkwdM7NXwyJ_LLcJYP1EWrrdUWRLUwxVVaBSucMFNI-eZqDrSC9vM2HqezFcDIgFbL53obtvL7co-r_w4IJR--TGaTBTH-BOE7LHXnqr-OnEDqfhaUs_bz_wa?purpose=fullsize)
+
+* 七天天气预测。
+
+* 每日最高及最低温度。
+
+* 降雨概率。
+
+* 天气图标。
+
+* 每日详细信息。
+
+### 04\. Weather Details
+
+* 体感温度。
+
+* 湿度。
+
+* 风速及风向。
+
+* 气压。
+
+* 能见度。
+
+* 云量。
+
+* 降水量。
+
+* 日出及日落。
+
+### 05\. Air Quality
+
+![BreatheairMind - Air Quality Monitor - Air Maps by Rizal Ramadhan ☣ on Dribbble](https://images.openai.com/static-rsc-4/UFkQoAkFHNdLZIrjZRzGCfYeH5BbAX-OmBeDEDhDQRId-iyvvPFQz40g1qElZeMjkuDsCGg5BURcj5dZ3_Nk9yntpZMXPEtxFiiQYuPU1e2oRGH7KybXDLhCb4zn64jkhu-I5xiZgJH8L_21tOpG41gc10BL8d7VlMLNQL-SIhZvAEEzAW5PmNxpZnxOednT?purpose=fullsize)
+
+* US EPA AQI。
+
+* PM2.5。
+
+* PM10。
+
+* 一氧化碳。
+
+* 空气质量等级。
+
+* 健康注意事项。
+
+* 空气质量变化趋势（有可用数据时）。
+
+### 06\. Weather Map
+
+![Introduction - Maps UI SDK - Xweather](https://images.openai.com/static-rsc-4/dSPvG6SuMAxJ6KMkox0vkDcyXzvKmXu_7t1ZjcnJAAa5ExbTHgWAyVWHxAEFh-2_aDHLsPr5i79yq3n4aEz6AzFqS-Sqa4zh1nJXRU_-vWuM2BE-yWkei60VRZmy8KtAHrWrnqTuf8nJOjp7WDSY_FPTkDH89gJJeSt2dZBJcwoWgXJVsq5SW93hWfY4ckOs?purpose=fullsize)
+
+支持：
+
+* 降雨图层。
+
+* 温度图层。
+
+* 风速图层。
+
+* 城市位置标记。
+
+* 地图缩放与拖动。
+
+地图数据必须依赖实际可用的数据源，不能将静态装饰地图伪装成实时雷达。
+
+### 07\. City Search
+
+* 城市名称搜索。
+
+* 国家和地区识别。
+
+* 搜索候选结果。
+
+* 最近搜索记录。
+
+* 收藏城市入口。
+
+### 08\. Compare Cities
+
+![Weather forecast UI Design - 🎨 Day 6/7 by Bardia Adibi on Dribbble](https://images.openai.com/static-rsc-4/BLaTznDuNWCP_GfjKtnGBYm0DPoOK_YlB2nUHhy5uj5NwIQ427LXHPAUkIEZeLOfibvkYrPt66psqSPXO6yj8rRajIHPX6j93ETjFdQllEeYVs-B7bBhCiNBYI0N1_ZaC4AZoPFkXnuG2yO3UEYybNp2OuX05A58r-zoI-hVWaJsSVQAG-Qz2s4m8yVOJVtA?purpose=fullsize)
+
+* 最多比较 4 个城市。
+
+* 当前温度。
+
+* 天气状况。
+
+* AQI。
+
+* 降雨概率。
+
+* 未来天气趋势。
+
+### 09\. Outdoor Activities
+
+![Introducing The Weather Network + App. - The Weather Network](https://images.openai.com/static-rsc-4/9Mt4fssVkeldHtoXmV_VWoLFcIp3NOmWg4z43IV3_DmVb62jka2-7Ka6cjxmcBb2JNeN8oIH6h0Rnu8fcMfmIhPO6R0Ypc6LLzy1yfg3p7POrYntEnOnAOhX7JIkwGp4k6gjwE6dqiQ1j1EL5qc42CPNMIXP2awgBKZriCTUKjrLQwKejHM06UG-qnujHDKq?purpose=fullsize)
+
+活动类型：
+
+* Running
+
+* Cycling
+
+* Hiking
+
+* Camping
+
+* Walking
+
+* Outdoor Sports
+
+系统根据天气、降雨概率、风速、UV 和 AQI 提供建议。
+
+建议采用规则引擎，而不是让 AI 随意生成天气安全结论。
+
+### 10\. Travel Planner
+
+* 搜索旅行目的地。
+
+* 选择旅行日期。
+
+* 查询目的地天气。
+
+* 查看每日天气。
+
+* 查看降雨风险。
+
+* 查看温度范围。
+
+需要明确：免费天气 API 对未来日期和历史日期的覆盖范围有限，不能保证任意日期都有可靠数据。
+
+### 11\. Weather Alerts
+
+* 雷暴提醒。
+
+* 强降雨提醒。
+
+* 高温提醒。
+
+* 强风提醒。
+
+* 空气质量风险提醒。
+
+预警必须有可靠数据源支持。若当前数据源没有提供官方预警信息，不能将自行计算的风险提示称为官方天气预警。
+
+### 12\. Settings
+
+* 深色 / 浅色主题。
+
+* 摄氏度 / 华氏度。
+
+* km/h / mph。
+
+* 空气质量单位及标准说明。
+
+* 默认城市。
+
+* 地理位置权限。
+
+* 数据来源与隐私说明。
+
+### 4\. UI/UX 设计规范
+
+### 4.1 设计方向
+
+![](https://images.openai.com/static-rsc-4/LrkJDYM1ti_6gt18hcrtHuwG41a7b3d5r78BPTe6C5U4bThoXdmFyewbD9F0_5Nu-hfnd2U-he-OfFPMcOyTQqGo_DZAlcJbXHS8UaU6zSNci28rlmoSaDPHBiyDY2PDAua-uRJn6I8ZWscBVihdutgTIzdNOh_a-_2qj7xU0gvhXtwaOzls16BRE_8Ez6xY?purpose=fullsize)
+
+极简现代
+
+清晰层级、宽松留白、重点突出
+
+![Sunny Days Ahead](https://images.openai.com/static-rsc-4/BWzXrMna1PB5_tYU2EXWQCZqtntWvMNJDvj5zqtNtHYoZoQbmtp3YUgQKNZsNUQwgN-Amis9L85AtVluGffTQ-B9XIogUbkJK1oIcWVstbEuoCBfgGPXPWt4Qi4h8DRA26osCRugQxFa99WHfUywLYoJ4DKocjTCCETbxql9BWtJ5BnjjW0VmR_jQYzZ3hZe?purpose=fullsize)
+
+生活方式
+
+融入旅行、户外和日常场景
+
+最终采用两者结合：
+
+* Dashboard 以极简现代为主。
+
+* 户外活动和旅行页面以生活方式为主。
+
+* 数据详情页保持清晰、易读。
+
+* 避免所有页面都堆叠大量卡片。
+
+### 4.2 建议颜色系统
+
+| Token      | Light Theme | Dark Theme |
+| ---------- | ----------- | ---------- |
+| Background | #F6F8FC     | #101827    |
+| Surface    | #FFFFFF     | #1B2638    |
+| Primary    | #2563EB     | #60A5FA    |
+| Text       | #172033     | #F1F5F9    |
+| Secondary  | #64748B     | #94A3B8    |
+| Success    | #16A34A     | #4ADE80    |
+| Warning    | #F59E0B     | #FBBF24    |
+| Danger     | #DC2626     | #F87171    |
+
+### 4.3 视觉要求
+
+* 使用现代无衬线字体。
+
+* 天气图标保持统一风格。
+
+* 卡片圆角统一。
+
+* 采用轻量阴影。
+
+* 动画克制，避免过度装饰。
+
+* 响应式设计，兼容桌面、平板和手机。
+
+* 深浅主题都需要完整设计，不能只做颜色反转。
+
+### 5\. 技术架构
+
+你的选择是尽量保留现有 Next.js 技术栈，因此我建议第一阶段仍然采用前端为主的架构。
+
+SkyCast 技术架构
+
+Presentation Layer
+
+Next.js App Router · React · Tailwind CSS
+
+Application Layer
+
+Hooks · Context · Weather Services · Data Transformers
+
+External Data Sources
+
+Open-Meteo · Geocoding · Air Quality · Map Provider
+
+User Interface
+
+Weather · Forecast · AQI · Maps · Activities
+
+### 5.1 技术选型
+
+| 模块              | 技术                                |
+| --------------- | --------------------------------- |
+| Framework       | Next.js 16                        |
+| UI              | React 19                          |
+| Language        | TypeScript                        |
+| Styling         | Tailwind CSS 4                    |
+| Components      | shadcn/ui                         |
+| Charts          | Recharts                          |
+| Icons           | Lucide React                      |
+| Theme           | next-themes                       |
+| Weather API     | Open-Meteo                        |
+| Map             | Leaflet / OpenStreetMap 或其他合适地图服务 |
+| Deployment      | Vercel                            |
+| Package Manager | pnpm                              |
+
+现有项目中的技术栈尽量保留，不需要为了升级而全部替换。
+
+### 5.2 数据来源规划
+
+| 数据     | 数据来源建议                 |
+| ------ | ---------------------- |
+| 当前天气   | Open-Meteo             |
+| 逐小时预报  | Open-Meteo             |
+| 7 天预报  | Open-Meteo             |
+| 空气质量   | Open-Meteo Air Quality |
+| 城市搜索   | Open-Meteo Geocoding   |
+| 天气地图   | 具备相应图层的数据服务            |
+| 官方天气预警 | 对应国家或地区官方气象机构          |
+
+注意：地图、预警、历史天气及花粉数据并非都能通过现有 Open-Meteo 接口直接完整获得，需要按实际 API 能力设计功能降级策略。
+
+### 6\. 数据管理与用户偏好
+
+第一阶段不开发账户系统，也不需要 Admin 后台。
+
+本地存储：
+
+* 收藏城市。
+
+* 默认城市。
+
+* 温度单位。
+
+* 风速单位。
+
+* 主题设置。
+
+* 最近搜索记录。
+
+建议使用 `localStorage`，并对存储读取进行异常处理。
+
+天气数据：
+
+* 使用请求缓存。
+
+* 对城市搜索进行 debounce。
+
+* 避免重复请求。
+
+* 对错误状态提供重试。
+
+* 对数据更新时间进行展示。
+
+* 不要把 mock 数据当作真实天气数据。
+
+未来如果要支持账户同步，再引入后端及数据库，不必现在提前增加架构复杂度。
+
+### 7\. 项目目录结构建议
+
+建议在现有项目上逐步重构为：
+
+```text
+weather-dashboard/
+│
+├── app/
+│   ├── page.tsx
+│   ├── hourly/
+│   ├── forecast/
+│   ├── details/
+│   ├── air-quality/
+│   ├── map/
+│   ├── compare/
+│   ├── activities/
+│   ├── travel/
+│   ├── alerts/
+│   └── settings/
+│
+├── components/
+│   ├── layout/
+│   ├── dashboard/
+│   ├── weather/
+│   ├── forecast/
+│   ├── air-quality/
+│   ├── map/
+│   ├── activities/
+│   ├── travel/
+│   └── ui/
+│
+├── hooks/
+│
+├── services/
+│   ├── weather/
+│   ├── air-quality/
+│   ├── geocoding/
+│   └── maps/
+│
+├── types/
+│
+├── lib/
+│   ├── utils/
+│   ├── constants/
+│   ├── weather/
+│   └── storage/
+│
+├── context/
+│
+├── public/
+│
+├── docs/
+│   ├── PRD.md
+│   ├── DESIGN_SYSTEM.md
+│   └── API_DOCUMENTATION.md
+│
+└── package.json
+```
+
+这是目标结构，不要求一次性搬动所有文件。重构时应保留现有功能，避免破坏已有数据转换逻辑。
+
+### 8\. 非功能性需求
+
+| 项目    | 要求                           |
+| ----- | ---------------------------- |
+| 响应式   | 支持手机、平板、桌面                   |
+| 性能    | 合理使用缓存和懒加载                   |
+| 可访问性  | 键盘操作、语义化结构、可读对比度             |
+| 错误处理  | API 失败、无结果、网络中断              |
+| 数据准确性 | 显示数据来源和更新时间                  |
+| 隐私    | 不强制账户，不默认收集个人资料              |
+| SEO   | 页面标题、描述、基础 Open Graph        |
+| 可维护性  | TypeScript strict，服务层与 UI 分离 |
+
+### 9\. 开发阶段规划
+
+建议分为四个阶段。
+
+* Phase 1 — Foundation & Redesign
+
+    最高优先级
+
+    * 建立新设计系统。
+
+    * 重构全局布局和导航。
+
+    * 重新设计 Dashboard。
+
+    * 完成当前天气、逐小时、7 天预报。
+
+    * 完成深浅主题及响应式设计。
+
+* Phase 2 — Environmental Intelligence
+
+    * 空气质量页面。
+
+    * UV 指数。
+
+    * 天气详情。
+
+    * 天气地图。
+
+    * 数据图表。
+
+* Phase 3 — Lifestyle Features
+
+    * 户外活动建议。
+
+    * 城市收藏。
+
+    * 多城市对比。
+
+    * 旅行天气规划。
+
+    * 天气预警。
+
+* Phase 4 — Polish & Release
+
+    * 页面性能优化。
+
+    * API 错误处理。
+
+    * 测试与兼容性检查。
+
+    * SEO。
+
+    * Vercel 部署。
+
+    * README 和项目文档。
+
+### 10\. 项目验收标准
+
+完成后，SkyCast 至少应达到以下标准：
+
+* 用户可以搜索全球城市。
+
+* Dashboard 显示真实天气数据。
+
+* 能够查看未来 24 小时天气。
+
+* 能够查看未来 7 天天气。
+
+* 能够查看 AQI 和 UV。
+
+* 能够查看天气详情。
+
+* 天气地图能够展示真实数据图层。
+
+* 可以收藏及比较多个城市。
+
+* 户外活动建议基于明确的数据规则。
+
+* 可以规划旅行目的地天气。
+
+* 可以展示有可靠来源支持的天气预警。
+
+* 支持深色和浅色模式。
+
+* 支持移动端及桌面端。
+
+* 不依赖用户注册即可使用核心功能。
+
+* 不依赖 Admin 后台即可运行。
+
+* 没有将 Mock 数据误显示为真实数据。
+
+### 11\. 最终产品范围总结
+
+### SkyCast 2.0
+
+Weather, Environment & Outdoor Lifestyle
+
+### 12
+
+规划页面
+
+### 4
+
+开发阶段
+
+### 0
+
+强制账户系统
+
+### 0
+
+Admin 后台
+
+核心原则
+
+* 天气查询是核心。
+
+* 环境数据是重要扩展。
+
+* 户外与旅行建议提升实用性。
+
+* 视觉设计优先考虑简洁与可读性。
+
+* 第一阶段保持前端架构，避免不必要的后端复杂度。
+
+我的建议： 不要把 SkyCast 做成一个塞满气象数字的 Dashboard。它应该是一个让用户打开网站后，几秒内就能理解天气情况、判断是否适合出门，并进一步查看详细信息的产品。
+
+这份 PRD 可以作为后续 Figma 设计和 VS Code Copilot 开发的基础。正式进入开发前，最值得先完成的是完整的页面线框图和 Design System，然后再开始逐阶段实现。
